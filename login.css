@@ -1,0 +1,98 @@
+
+/* 🔥 MAIN TITLE */
+.main-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 30px;
+    letter-spacing: 2px;
+
+    /* Gradient text */
+    background: linear-gradient(to right, #00eaff, #00ffcc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Glow effect */
+    text-shadow: 0 0 10px rgba(0,255,255,0.6);
+
+    animation: glow 2s infinite alternate;
+}
+
+/* Animation */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #00eaff;
+    }
+    to {
+        text-shadow: 0 0 20px #00ffcc;
+    }
+}
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #000428, #004e92);
+    color: white;
+}
+
+/* layout */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 80px;
+}
+
+/* box */
+.login-box {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 12px;
+    width: 260px;
+    text-align: center;
+}
+
+/* admin */
+.admin {
+    border: 2px solid #00ffcc;
+}
+
+/* inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+/* button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0072ff;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* features */
+.info-section {
+    width: 80%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+}
+
+.feature {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+}

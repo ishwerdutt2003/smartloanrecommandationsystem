@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Premium Glass Card */
+.container {
+    width: 450px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Glass border */
+    text-align: center;
+    color: white;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Typography */
+.container h2 {
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.container p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 25px;
+}
+
+/* Premium Input Field */
+.container input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.15); /* Transparent input */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    outline: none;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.container input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.container input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #00c9a7;
+    box-shadow: 0 0 15px rgba(0, 201, 167, 0.4); /* Neon glow on typing */
+}
+
+/* Primary Button */
+.container button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #00c9a7, #009b82);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 201, 167, 0.4);
+    margin-bottom: 15px;
+}
+
+.container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 201, 167, 0.6);
+}
+
+/* Secondary Button (Back to Home) */
+.container .back-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+.container .back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+/* Result Box with Smooth Animation */
+.result-box {
+    margin-top: 25px;
+    background: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: none; 
+    animation: slideUp 0.4s ease forwards;
+}
+
+/* Text spacing inside result box */
+.result-box p {
+    color: #444;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+/* Cool Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

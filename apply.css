@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🔥 Fixed Layout: Removed flexbox, added min-height */
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    padding-bottom: 50px; /* Niche thodi jagah ke liye */
+}
+
+/* 🔥 Margin 80px auto se ye bilkul center me rahega aur overlap nahi hoga */
+.form-container {
+    width: 450px;
+    margin: 80px auto; 
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+/* Inputs & Dropdowns (Select) */
+input, select {
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    outline: none;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder Color */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Glow Effect on Typing */
+input:focus, select:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #00c9a7;
+    box-shadow: 0 0 15px rgba(0, 201, 167, 0.4);
+}
+
+/* Dropdown Options */
+select option {
+    background: #2a5298; 
+    color: white;
+}
+
+/* Submit Button */
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #00c9a7, #009b82);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 201, 167, 0.4);
+    margin-top: 10px;
+}
+
+/* Hover Effect */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 201, 167, 0.6);
+}

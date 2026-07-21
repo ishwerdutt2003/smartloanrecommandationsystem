@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply for Query</title>
+<link rel="stylesheet" href="apply.css">
+</head>
+
+<body>
+    <!-- 🔥 HOME BUTTON (Top Right) -->
+<button class="top-home-btn" onclick="window.location.href='index.html'">
+  🏠 Home
+</button>
+
+<h2>Query Application Form</h2>
+
+<form id="queryForm">
+
+<input type="text" id="name" placeholder="Full Name" required><br><br>
+
+<input type="email" id="email" placeholder="Email" required><br><br>
+
+<input type="number" id="Phone number" placeholder="phone number" required><br><br>
+
+<input type="text" id="query" placeholder="Enter Your Query" required><br><br>
+
+<div class="card">
+    <label>Type</label>
+    <select id="type">
+        <option value="">Select</option>
+        <option>General</option>
+        <option>Technical</option>
+        <option>Support</option>
+    </select>
+</div>
+
+<div class="card">
+    <label>Department</label>
+    <select id="department">
+        <option value="">Select</option>
+        <option>Customer Support</option>
+        <option>Finance</option>
+        <option>Technical Team</option>
+    </select>
+</div>
+
+<button type="submit">Submit Query</button>
+
+</form>
+
+<script>
+
+document.getElementById("queryForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let query = document.getElementById("query").value;
+
+let appId = "QR" + Math.floor(Math.random()*100000);
+
+let application = {
+name:name,
+email:email,
+query:query,
+status:"Pending"
+};
+
+localStorage.setItem(appId, JSON.stringify(application));
+
+// save id to show in next page
+localStorage.setItem("latestApp", appId);
+
+window.location.href = "success.html";
+
+});
+
+</script>
+
+</body>
+</html>

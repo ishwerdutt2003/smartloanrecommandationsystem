@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Check Query Status</title>
+  <link rel="stylesheet" href="status.css">
+  <style>
+    /* Thodi basic styling taaki result box acha dikhe */
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      display: none; /* Starting me hide rakhenge */
+    }
+    .back-btn {
+      background-color: #555;
+      color: white;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🔍 Check Query Status</h2>
+  <p>Enter your Application ID to track your status.</p>
+
+  <input type="text" id="appId" placeholder="e.g., APP12345">
+  
+  <button onclick="checkStatus()">Check Status</button>
+  <button class="back-btn" onclick="window.location.href='index.html'">Back to Home</button>
+
+  <div id="result" class="result-box"></div>
+</div>
+
+<script>
+function checkStatus() {
+  // .trim() space remove karne ke liye
+  let id = document.getElementById("appId").value.trim();
+  let resultBox = document.getElementById("result");
+  
+  // Box ko visible banayein
+  resultBox.style.display = "block";
+
+  // 1. Agar input khali hai
+  if (id === "") {
+    resultBox.innerHTML = "<span style='color: #d35400;'>⚠️ Please enter an Application ID.</span>";
+    return;
+  }
+
+  let data = localStorage.getItem(id);
+
+  if (data) {
+    let app = JSON.parse(data);
+    
+    // 2. Status ke hisaab se color set karna
+    let statusColor = "black";
+    // Agar status set nahi hai to default "pending" manenge
+    let statusText = app.status ? app.status.toLowerCase() : "pending";
+    let displayStatus = app.status ? app.status : "Pending";
+    
+    if (statusText === "approved") {
+      statusColor = "green";
+    } else if (statusText === "rejected") {
+      statusColor = "red";
+    } else if (statusText === "pending") {
+      statusColor = "orange";
+    }
+
+    // 🔥 3. ADMIN MESSAGE LOGIC (New Addition)
+    let adminReplyHtml = "";
+    if (app.adminMessage && app.adminMessage.trim() !== "") {
+      adminReplyHtml = `
+        <div style="background:#e8f4f8; padding:10px; margin-top:15px; border-radius:5px; border-left:4px solid #007bff;">
+          <p style="margin:0; color:#333;"><b>💬 Admin Message / Details:</b><br> ${app.adminMessage}</p>
+        </div>
+      `;
+    }
+
+    // 4. UI me Data dikhana (Admin message ke sath)
+    resultBox.innerHTML = `
+      <h3 style="margin-top: 0;">Application Details</h3>
+      <p><b>Name:</b> ${app.name}</p>
+      <p><b>Query Amount:</b> ₹${app.query}</p>
+      <p><b>Current Status:</b> <span style="color: ${statusColor}; font-weight: bold; text-transform: capitalize;">${displayStatus}</span></p>
+      ${adminReplyHtml} <!-- Yahan admin ka bheja hua message dikhega -->
+    `;
+    
+    // Thoda border color bhi status ke hisaab se change kar dete hain
+    resultBox.style.borderLeft = `5px solid ${statusColor}`;
+
+  } else {
+    // 5. Agar ID nahi mili
+    resultBox.innerHTML = "<span style='color: red;'>❌ Application Not Found. Please check your ID.</span>";
+    resultBox.style.borderLeft = "5px solid red";
+  }
+}
+</script>
+
+</body>
+</html>

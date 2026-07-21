@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #000428, #004e92, #000428);
+    background-size: 400% 400%;
+    animation: bgMove 10s infinite;
+    color: white;
+}
+
+/* Background animation */
+@keyframes bgMove {
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+}
+
+/* Title */
+.main-title {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 36px;
+    color: #00e0ff;
+}
+
+/* Grid */
+.container {
+    width: 50%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 🔥 2 box per row */
+    gap: 20px;
+}
+
+/* Cards (Glass Effect) */
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,200,255,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Labels */
+label {
+    color: #00c6ff;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* Buttons */
+.recommend-btn{
+    width: 220px;              /* medium size */
+    padding: 12px;
+    font-size: 16px;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+
+    display: block;
+    margin: 10px 0;            /* vertical spacing */
+}
+.button-group{
+    grid-column: 1 / 2;   /* LEFT side fix */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.recommend-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Result Box */
+.result-box {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+}
+
+/* Bank Cards */
+.result-box div {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+/* RESULT TEXT FIX */
+.result-box {
+    color: #ffffff;
+}
+
+/* Bank card text visible */
+.result-box div {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.6); /* dark glass */
+}
+/* CHATBOT */
+.chatbot {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 400px; /* SIZE MAINTAINED */
+    background: rgba(30, 60, 114, 0.85); /* Black ki jagah Glass */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.chatbot h3 {
+    margin-bottom: 10px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.chat-box {
+    height: 400px; /* SIZE MAINTAINED */
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3); /* Dark Glass */
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Chatbox scrollbar design */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: #00c9a7;
+    border-radius: 10px;
+}
+
+.user { color: #00eaff; margin-bottom: 10px; }
+.bot { color: #00ff88; margin-bottom: 10px; }
+
+/* Chatbot Input & Button Side by Side */
+.chatbot input {
+    width: calc(100% - 75px); 
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    display: inline-block;
+}
+
+.chatbot input:focus {
+    border-color: #00c9a7;
+    box-shadow: 0 0 10px rgba(0, 201, 167, 0.4);
+}
+
+.chatbot button {
+    width: 65px;
+    padding: 12px 0;
+    background: linear-gradient(45deg, #00c9a7, #009b82);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: top; /* Ensures input aur button ek hi line me rahein */
+    transition: 0.3s;
+}
+
+.chatbot button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 201, 167, 0.6);
+}

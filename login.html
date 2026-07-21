@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Smart Loan System</title>
+<link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+<h1 class="main-title">SMART LOAN RECOMMENDATION SYSTEM</h1>
+<div class="container">
+
+    <!-- USER LOGIN -->
+    <div class="login-box">
+        <h2>User Login</h2>
+
+        <input type="text" id="phone" placeholder="Phone Number">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="userLogin()">Login</button>
+
+        <p class="link" onclick="goToCibil()">Check CIBIL Score</p>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="login-box admin">
+        <h2>Admin Login</h2>
+
+        <input type="text" id="adminId" placeholder="Admin ID">
+        <input type="password" id="adminPass" placeholder="Password">
+
+        <button onclick="adminLogin()">Login</button>
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="info-section">
+    <h2>Why Choose Our Loan System?</h2>
+
+    <div class="features">
+        <div class="feature">
+            <h3>⚡ Instant Comparison</h3>
+            <p>Compare loans quickly.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📊 EMI Calculator</h3>
+            <p>Real-time EMI calculation.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🏦 Multiple Banks</h3>
+            <p>HDFC, ICICI, SBI, Axis.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🔒 Secure</h3>
+            <p>Safe & fast system.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+function userLogin(){
+let phone = document.getElementById("phone").value;
+let pass = document.getElementById("password").value;
+
+if(phone.length !== 10){
+alert("Enter valid phone number");
+return;
+}
+
+if(pass === ""){
+alert("Enter password");
+return;
+}
+
+if(phone === "9306985598" && pass === "123456"){
+window.location.href = "index.html"; // make sure file exists
+}
+else{
+alert("Invalid User Login");
+}
+}
+
+function adminLogin(){
+let id = document.getElementById("adminId").value;
+let pass = document.getElementById("adminPass").value;
+
+if(id === "admin" && pass === "admin123"){
+window.location.href = "admin.html"; // make sure file exists
+}
+else{
+alert("Invalid Admin Login");
+}
+}
+
+function goToCibil(){
+alert("CIBIL page not added yet"); // temporary
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Loan Recommendation System</title>
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<!-- 🔥 HOME BUTTON (Top Right) -->
+<button class="top-home-btn" onclick="window.location.href='login.html'">
+  🏠 Home
+</button>
+
+<!-- Aapka baaki ka code yahan se shuru hoga... -->
+
+<h1 class="main-title">SMART LOAN RECOMMENDATION SYSTEM</h1>
+
+<div class="container">
+
+<!-- Age -->
+<div class="card">
+<label>Age</label>
+<input type="range" id="age" min="18" max="75" value="18" oninput="updateAge()">
+<p>Age: <span id="ageValue">18</span></p>
+</div>
+
+<!-- Income -->
+<div class="card">
+<label>Monthly Income (₹)</label>
+<input type="range" id="income" min="5000" max="200000" step="1000" value="5000" oninput="updateIncome()">
+<p>₹ <span id="incomeValue">5000</span></p>
+</div>
+
+<!-- Amount -->
+<div class="card">
+<label>Loan Amount (₹)</label>
+<input type="range" id="amount" min="10000" max="1000000" step="5000" value="10000" oninput="updateAmount()">
+<p>₹ <span id="amountValue">10000</span></p>
+</div>
+
+<!-- Year -->
+<div class="card">
+<label>Loan Duration (Years)</label>
+<input type="range" id="year" min="1" max="30" value="1" oninput="updateYear()">
+<p><span id="yearValue">1</span> Years</p>
+</div>
+
+<!-- Credit -->
+<div class="card">
+<label>Credit Score</label>
+<select id="credit">
+<option value="">Select</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>poor</option>
+</select>
+</div>
+
+<!-- Job -->
+<div class="card">
+<label>Employment Type</label>
+<select id="job">
+<option value="">Select</option>
+<option>Salaried</option>
+<option>Self Employed</option>
+<option>Student</option>
+</select>
+</div>
+
+<div class="button-group">
+
+<button class="recommend-btn" onclick="recommendLoan()">Recommend Loan</button>
+
+<button class="recommend-btn" onclick="window.location.href='result.html'">View EMI Graph</button>
+
+<button class="recommend-btn" onclick="window.location.href='apply.html'">Apply for Query</button>
+
+<button class="recommend-btn" onclick="window.location.href='status.html'">Check Status</button>
+
+</div>
+
+<div id="result" class="result-box"></div>
+
+</div>
+<!-- 🤖 CHATBOT -->
+<div class="chatbot">
+<h3>💬 Loan Assistant</h3>
+<div id="chatBox" class="chat-box"></div>
+<input type="text" id="userInput" placeholder="like:Age 25 income 30000 loan 5 lakh 5 years">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    // Aapke purane slider update functions (ensure karein ki wo aise hi likhe hon)
+function updateAge() { document.getElementById("ageValue").innerText = document.getElementById("age").value; }
+function updateIncome() { document.getElementById("incomeValue").innerText = document.getElementById("income").value; }
+function updateAmount() { document.getElementById("amountValue").innerText = document.getElementById("amount").value; }
+function updateYear() { document.getElementById("yearValue").innerText = document.getElementById("year").value; }
+
+// 🔥 YAHAN FIX HAI: Page load hote hi sabhi values ko automatically sync kar do
+window.addEventListener("load", function() {
+    updateAge();
+    updateIncome();
+    updateAmount();
+    updateYear();
+});
+
+
+// EMI
+function calculateEMI(amount, rate, months){
+let r = rate/12/100;
+return Math.round(amount*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1));
+}
+
+// bank logos 
+function getLogo(bank)
+{
+if(bank==="HDFC Bank") return "https://upload.wikimedia.org/wikipedia/commons/2/28/HDFC_Bank_Logo.svg"; 
+if(bank==="ICICI Bank") return "https://upload.wikimedia.org/wikipedia/commons/1/12/ICICI_Bank_Logo.svg";
+if(bank==="SBI Bank") return "https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg"; 
+if(bank==="Axis Bank") return "https://upload.wikimedia.org/wikipedia/commons/1/1a/Axis_Bank_logo.svg"; 
+return "";}
+
+// REDIRECT
+function applyLoan(bank){
+
+let url = "";
+
+if(bank === "HDFC Bank"){
+url = "https://www.hdfcbank.com/personal/borrow/popular-loans";
+}
+else if(bank === "ICICI Bank"){
+url = "https://www.icicibank.com/personal-banking/loans";
+}
+else if(bank === "SBI Bank"){
+url = "https://www.sbisecurities.in/calculators/loan-emi-calculator";
+}
+else if(bank === "Axis Bank"){
+url = "https://www.axisbank.com/retail/loans";
+}
+
+window.open(url, "_blank");
+}
+
+// MAIN FUNCTION
+function recommendLoan(){
+
+// 🔥 1. Age fetch karna add kiya hai
+let age = parseInt(document.getElementById("age").value); 
+let income = parseInt(document.getElementById("income").value);
+let amount = parseInt(document.getElementById("amount").value);
+let credit = document.getElementById("credit").value;
+let job = document.getElementById("job").value;
+let year = parseInt(document.getElementById("year").value);
+
+let result = document.getElementById("result");
+
+// Validation me age check add kiya
+if(!age || !income || !amount || !credit || !job || !year){
+  result.innerHTML="⚠ Please fill all details";
+  return;
+}
+
+// All banks list
+let banks = [
+  {name:"HDFC Bank", rate:8.4, type:"Home Loan", years:20},
+  {name:"ICICI Bank", rate:10.5, type:"Personal Loan", years:year},
+  {name:"SBI Bank", rate:7.9, type:"Education Loan", years:year},
+  {name:"Axis Bank", rate:12.2, type:"Personal Loan", years:year}
+];
+
+// 🔥 2. FILTER LOGIC: Agar age 35 se zyada hai, to Education loan hata do
+let eligibleBanks = banks.filter(bank => {
+  if (bank.type === "Education Loan" && age > 28) {
+    return false; // Age 35 se zyada hai, to ye bank array se hatt jayega
+  }
+  return true; // Baaki sab theek hai
+});
+
+// best bank (ab sirf eligibleBanks me se dhundhenge)
+let bestIndex = 0;
+let lowestEMI = Infinity;
+
+eligibleBanks.forEach((b,i)=>{
+  let emi = calculateEMI(amount, b.rate, b.years*12);
+  if(emi < lowestEMI){
+    lowestEMI = emi;
+    bestIndex = i;
+  }
+});
+
+// OUTPUT
+let output = "<h2>Loan Comparison</h2>";
+
+// Loop bhi ab eligibleBanks par chalega
+eligibleBanks.forEach((b,i)=>{
+
+  let months = b.years*12;
+  let emi = calculateEMI(amount, b.rate, months);
+  let total = emi*months;
+  let interest = total - amount;
+
+  let highlight = i===bestIndex ? "background:d4ffd4#; border:2px solid yellow;" : "";
+  let bestTag = i === bestIndex ? "⭐ Best Option" : "";
+
+  output += `
+  <div style="margin:10px; padding:15px; border-radius:10px; ${highlight}">
+    <h3 style="display:flex; align-items:center;">
+      <img src="${getLogo(b.name)}" style="width:40px; height:40px; object-fit:contain; background:white; padding:5px; border-radius:8px; margin-right:10px;">
+      ${b.name} ${bestTag}
+    </h3>
+
+    <p><b>Loan Type:</b> ${b.type}</p>
+    <p><b>Interest:</b> ${b.rate}%</p>
+    <p><b>Duration:</b> ${b.years} yrs</p>
+    <p><b>EMI:</b> ₹${emi}</p>
+    <p><b>Total Interest:</b> ₹${interest}</p>
+    <p><b>Total Payment:</b> ₹${total}</p>
+
+    <button onclick="applyLoan('${b.name}')" style="margin-top:10px; padding:10px; background:#27ae60; color:white; border:none; border-radius:6px; cursor:pointer;">
+      Apply on Official Website
+    </button>
+  </div>
+  `;
+});
+
+// 🔥 YAHI IMPORTANT PART HAI
+localStorage.setItem("bankOutput", output);
+
+// 🔥 redirect LAST me hi hona chahiye
+window.location.href = "Bank.html";
+}
+
+// 🤖 SMART CHATBOT (AUTO FILL + RECOMMEND)
+// 🔥 EXPANDED FAQ DATABASE
+const faqDatabase = {
+  "eligibility": "To get a personal loan, you generally need to be 21+ years old with a regular monthly income.",
+  "document": "Common documents required: Aadhar Card, PAN Card, last 3 months salary slip, and 6 months bank statement.",
+  "interest": "Our partner banks offer interest rates starting from 7.9% up to 15%, depending on your CIBIL score.",
+  "cibil": "A CIBIL score of 750 or above is considered excellent for getting the lowest interest rates.",
+  "time": "Once your documents are verified, loan disbursement usually takes 24 to 48 hours.",
+  "contact": "You can reach our support team at support@smartloan.com or call 1800-123-4567.",
+  "thank": "You're welcome! Let me know if you need help with anything else.",
+
+  // 🆕 NEW ADDITIONS: Loan Types
+  "home": "Home loans are available for up to 20 years with interest rates starting from 8.4%. Please enter your details to compare.",
+  "education": "We recommend education loans for students or applicants under 35 years of age. Rates start around 7.9%.",
+  "personal": "Personal loans are unsecured loans you can use for anything. We compare top banks like HDFC, ICICI, and Axis for you.",
+  
+  // 🆕 NEW ADDITIONS: App/System Logic
+  "how it works": "We analyze your age, income, and requested amount to recommend the bank offering the lowest EMI for your specific profile.",
+  "recommendation": "Our smart system filters out loans you aren't eligible for (like age limits) and shows you the best matching bank.",
+  "safe": "Yes, your data is 100% secure. We only use your input to calculate EMIs and do not share it with third parties without your consent.",
+  "admin": "If you have submitted an application, our admin team is reviewing it. You can track your status by logging into your account.",
+
+  // 🆕 NEW ADDITIONS: Financial Terms
+  "emi": "EMI stands for Equated Monthly Installment. It is the fixed amount you pay the bank every month to clear your loan.",
+  "prepayment": "Most banks allow you to pay off your loan early, but some might charge a small prepayment penalty. Check the bank's exact terms.",
+  "rejected": "If your loan was rejected, it might be due to a low CIBIL score or low income. You can try applying for a lower amount.",
+
+  // 🔥 FAQ DATABASE WITH BANK INTEREST RATES
+  // 🆕 NEW ADDITIONS: Bank Specific Interest Rates
+  "sbi": "SBI Bank personal loan interest rates start from 10.00% up to 15.00% per annum.",
+  "hdfc": "HDFC Bank personal loan interest rates start from 9.99% per annum.",
+  "icici": "ICICI Bank personal loan interest rates range between 9.99% and 16.50% per annum.",
+  "axis": "Axis Bank personal loan interest rates start from 9.99% up to 17.15% per annum.",
+  "kotak": "Kotak Mahindra Bank offers personal loans starting from 9.98% per annum.",
+  "bob": "Bank of Baroda personal loan interest rates range from 10.15% to 18.00%.",
+  "pnb": "Punjab National Bank (PNB) rates generally range from 10.25% to 16.80%.",
+  "union bank": "Union Bank of India offers some of the lowest rates starting from 8.75% to 12.55%.",
+  
+  // 🆕 NEW ADDITIONS: General Rate Queries
+  "all rates": "Starting rates for top banks: SBI (10%), HDFC (9.99%), ICICI (9.99%), Axis (9.99%), and Union Bank (8.75%). Type a specific bank name to know more!",
+  "lowest rate": "Currently, PSU banks like Union Bank of India offer some of the lowest starting rates around 8.75%, subject to an excellent CIBIL score.",
+  "compare rates": "Most top private banks (HDFC, ICICI, Axis) start their personal loan rates at 9.99%. Government banks (SBI, Union) range between 8.75% to 15%.",
+  // Bank links
+  "sbi link": "https://sbi.bank.in/web/personal-banking/loans/personal-loans/sbi-personal-loan",
+  "hdfc link": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+  "icici link": "https://www.icicibank.com/personal-banking/loans",
+  "axis link": "https://www.axisbank.com/personal-banking/loans",
+  "kotak link": "https://www.kotak.com/personal-loans",
+  "bob link": "https://www.bankofbaroda.com/personal-loans",
+  "pnb link": "https://www.pnbindia.in/personal-loans",
+  "union bank link": "https://www.unionbankofindia.com/personal-loans"
+
+};
+// 🤖 SMART CHATBOT (AUTO FILL + RECOMMEND + FAQ)
+function sendMessage() {
+  let input = document.getElementById("userInput").value.toLowerCase();
+  if(input.trim() === "") return;
+  let chatBox = document.getElementById("chatBox");
+
+  // Show user msg
+  chatBox.innerHTML += `<p class="user">You: ${input}</p>`;
+
+  // 🔥 AUTO FILL
+  let ageMatch = input.match(/(age|umar|umra)\s*(\d+)/);
+  if(ageMatch){
+    document.getElementById("age").value = ageMatch[2];
+    document.getElementById("ageValue").innerText = ageMatch[2];
+  }
+
+  let incomeMatch = input.match(/(income|salary|kamai)\s*(\d+)/);
+  if(incomeMatch){
+    document.getElementById("income").value = incomeMatch[2];
+    document.getElementById("incomeValue").innerText = incomeMatch[2];
+  }
+
+  let loanMatch = input.match(/(loan|amount)\s*(\d+)/);
+  if(loanMatch){
+    document.getElementById("amount").value = loanMatch[2];
+    document.getElementById("amountValue").innerText = loanMatch[2];
+  }
+
+  let yearMatch = input.match(/(\d+)\s*(year|years|saal)/);
+  if(yearMatch){
+    document.getElementById("year").value = yearMatch[1];
+    document.getElementById("yearValue").innerText = yearMatch[1];
+  }
+
+  // 🔥 REPLY START
+  let reply = "";
+
+  // 1. Greeting
+  if(input.includes("hi") || input.includes("hello")){
+    reply = "Hello 👋 Please enter your loan details or ask me a question about loans.";
+  }
+
+  // 2. LOAN CALCULATION
+  let income = parseInt(document.getElementById("income").value);
+  let amount = parseInt(document.getElementById("amount").value);
+  let year = parseInt(document.getElementById("year").value);
+
+  // Only calculate if all fields are filled AND the user explicitly asked for a loan calculation in this prompt
+  let hasNumbers = ageMatch || incomeMatch || loanMatch || yearMatch;
+
+  if(income && amount && year && hasNumbers){
+    let banks = [
+      {name:"HDFC Bank", rate:8.4, link:"https://www.hdfcbank.com/personal/borrow/popular-loans"},
+      {name:"ICICI Bank", rate:10.5, link:"https://www.icicibank.com/personal-banking/loans"},
+      {name:"SBI Bank", rate:7.9, link:"https://sbi.bank.in/web/personal-banking/loans/personal-loans/sbi-personal-loan"},
+      {name:"Axis Bank", rate:12.2, link:"https://www.axisbank.com/retail/loans"}
+    ];
+
+    // EMI formula
+    function emi(p,r,n){
+      let i = r/12/100;
+      return Math.round(p*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1));
+    }
+
+    let lowest = Infinity;
+    let bestIndex = 0;
+
+    // Find best bank
+    banks.forEach((b,i)=>{
+      let e = emi(amount,b.rate,year*12);
+      if(e < lowest){
+        lowest = e;
+        bestIndex = i;
+      }
+    });
+
+    // Build Output
+    reply += `<br><br>📊 <b>Loan Comparison</b><br>`;
+    banks.forEach((b,i)=>{
+      let e = emi(amount,b.rate,year*12);
+      let best = (i === bestIndex) ? " 🟢 <b>BEST</b>" : "";
+      reply += `
+      <br>🏦 <b>${b.name}</b>${best}
+      <br>💰 EMI: ₹${e}
+      <br>🔗 <a href="${b.link}" target="_blank">Apply</a>
+      <br>-------------------`;
+    });
+  }
+
+ // 3. SMART FAQ MATCHING
+  if(reply === ""){
+    // Keys ko length ke hisaab se sort karna zaroori hai
+    let sortedKeys = Object.keys(faqDatabase).sort((a, b) => b.length - a.length);
+    
+    for (let keyword of sortedKeys) {
+      if (input.includes(keyword)) {
+        reply = faqDatabase[keyword];
+        break; // Stop searching once we find a match
+      }
+    }
+  }
+
+  // 4. FALLBACK (If the bot still doesn't know the answer)
+  if(reply === ""){
+    reply = "I'm still learning! Please enter details like: 'age 25 income 30000 loan 500000 5 years' or ask me about eligibility, CIBIL, or documents.";
+  }
+
+  // Show bot reply
+  setTimeout(()=>{
+    chatBox.innerHTML += `<p class="bot">Bot: ${reply}</p>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 500);
+
+  // Clear input
+  document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>

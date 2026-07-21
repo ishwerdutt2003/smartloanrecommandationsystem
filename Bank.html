@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loan Results</title>
+
+<style>
+body{
+background:#000428;
+color:white;
+font-family:Arial;
+padding:20px;
+}
+
+.container{
+max-width:1200px;   /* 🔥 width badha di */
+margin:auto;
+}
+
+/* 🔥 MAIN ROW */
+#data{
+display: flex;
+flex-direction: row;
+gap: 15px;
+justify-content: space-between;
+}
+
+/* 🔥 CARD DESIGN */
+#data > div{
+width: 24%;                /* 🔥 4 cards ek line me */
+min-height: 400px;         /* 🔥 height increase */
+background: rgba(255,255,255,0.08);
+padding:15px;
+border-radius:15px;
+box-shadow: 0 0 10px rgba(0,150,255,0.3);
+
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+transition: 0.3s;
+}
+
+/* hover effect */
+#data > div:hover{
+transform: scale(1.03);
+}
+
+/* text */
+#data p{
+margin: 6px 0;
+font-size: 14px;
+}
+
+/* button */
+.apply-btn{
+margin-top:10px;
+padding:10px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Recommended Banks</h1>
+
+<div class="container">
+<div id="data"></div>
+</div>
+
+<script>
+
+// 🔥 data get karo
+let output = localStorage.getItem("bankOutput");
+
+// 🔥 show karo
+document.getElementById("data").innerHTML = output;
+
+
+// 🔥 APPLY FUNCTION
+function applyLoan(bank){
+
+let url = "";
+
+if(bank === "HDFC Bank"){
+url = "https://www.hdfcbank.com/personal/borrow/popular-loans";
+}
+else if(bank === "ICICI Bank"){
+url = "https://www.icicibank.com/personal-banking/loans";
+}
+else if(bank === "SBI Bank"){
+url = "https://sbi.bank.in/web/personal-banking/loans/personal-loans/sbi-personal-loan";
+}
+else if(bank === "Axis Bank"){
+url = "https://www.axisbank.com/retail/loans";
+}
+
+// open official site
+window.open(url, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Application Submitted</title>
+</head>
+
+<body>
+
+<h2>✅ Query Submitted Successfully</h2>
+
+<p>Your Application ID:</p>
+
+<h3 id="appId"></h3>
+
+<a href="status.html">Check Application Status</a>
+
+<script>
+
+let id = localStorage.getItem("latestApp");
+
+document.getElementById("appId").innerHTML = id;
+
+</script>
+
+</body>
+</html>
+<link rel="stylesheet" href="success.css">
