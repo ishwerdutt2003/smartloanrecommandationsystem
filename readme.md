@@ -198,6 +198,7 @@ Add screenshots here:
 ## 👨‍💻 Developed By
 
 **Ishwer Dutt**
+**Prakarti**
 
 B.Tech (Computer Engineering)
 
